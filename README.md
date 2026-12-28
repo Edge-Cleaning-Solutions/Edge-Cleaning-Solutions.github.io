@@ -40,7 +40,9 @@ Edge Cleaning Solutions provides top-quality cleaning services for offices, home
 ├── js/
 │   └── main.js         # Main JavaScript file
 ├── images/             # Image assets
+├── AGENTS.md           # Guidance for AI agents
 ├── robots.txt          # Search engine directives
+├── thank-you.html      # Contact form confirmation
 ├── sitemap.xml         # Site structure
 └── CNAME               # Custom domain (www.edgecleaningsolutions.com)
 ```
@@ -64,6 +66,15 @@ npx http-server -p 8000
 This website is hosted on GitHub Pages and automatically deploys when changes are pushed to the main branch.
 
 Live site: [https://www.edgecleaningsolutions.com](https://www.edgecleaningsolutions.com)
+
+## Contact Form
+
+The form submits to Formspree. With JavaScript enabled, it uses a honeypot,
+a minimum fill time, and a 1.5-second hold-to-send button before submitting
+and showing a confirmation page. Without JavaScript, the form submits normally
+and Formspree displays its own confirmation. These client-side checks deter
+spam but do not prevent automated submissions; configure Formspree's own
+protections as needed.
 
 ## Recent Improvements
 
