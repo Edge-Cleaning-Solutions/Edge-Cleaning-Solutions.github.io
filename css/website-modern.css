@@ -604,6 +604,47 @@ section {
     box-shadow: 0 5px 20px rgba(74, 144, 226, 0.4);
 }
 
+.hold-button {
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+    touch-action: none;
+}
+
+.hold-fill {
+    position: absolute;
+    inset: 0;
+    width: 0;
+    background: rgba(255, 255, 255, 0.25);
+    pointer-events: none;
+}
+
+.hold-button.holding .hold-fill {
+    width: 100%;
+    transition: width 1.5s linear;
+}
+
+.hold-label {
+    position: relative;
+}
+
+.hp-field {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.form-note, .form-error {
+    margin: 0.75rem 0 0;
+    font-size: 0.9rem;
+}
+
+.form-error {
+    color: #a00000;
+}
+
 /* ===== FOOTER ===== */
 .modern-footer {
     background: var(--primary-color);

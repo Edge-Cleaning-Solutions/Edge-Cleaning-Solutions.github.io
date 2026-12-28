@@ -125,29 +125,97 @@ document.addEventListener('DOMContentLoaded', function() {
     // Form submission handling and tracking
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
-        contactForm.addEventListener('submit', function(e) {
-            // Basic form validation
-            const phone = document.getElementById('phone');
-            if (phone && phone.value) {
-                // Basic phone validation - remove spaces and check if it contains enough digits
-                const phoneDigits = phone.value.replace(/\D/g, '');
-                if (phoneDigits.length < 10) {
-                    e.preventDefault();
-                    alert('Please enter a valid phone number with at least 10 digits.');
-                    phone.focus();
-                    return false;
-                }
+        const submitButton = document.getElementById('hold-submit');
+        const contactError = document.getElementById('contact-error');
+        const pageLoadedAt = Date.now();
+        let holdTimer = null;
+        let holdConfirmed = false;
+
+        submitButton.type = 'button';
+        document.getElementById('submit-label').textContent = 'Hold to send';
+        document.getElementById('hold-hint').hidden = false;
+
+        function cancelHold() {
+            clearTimeout(holdTimer);
+            holdTimer = null;
+            submitButton.classList.remove('holding');
+        }
+
+        function startHold() {
+            if (holdTimer || submitButton.disabled) return;
+            submitButton.classList.add('holding');
+            holdTimer = setTimeout(function() {
+                cancelHold();
+                holdConfirmed = true;
+                contactForm.requestSubmit();
+                holdConfirmed = false;
+            }, 1500);
+        }
+
+        submitButton.addEventListener('pointerdown', function(event) {
+            if (event.button === 0) startHold();
+        });
+        ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(function(type) {
+            submitButton.addEventListener(type, cancelHold);
+        });
+        submitButton.addEventListener('keydown', function(event) {
+            if (event.key === ' ' || event.key === 'Enter') {
+                event.preventDefault();
+                if (!event.repeat) startHold();
+            }
+        });
+        submitButton.addEventListener('keyup', cancelHold);
+        submitButton.addEventListener('contextmenu', function(event) { event.preventDefault(); });
+
+        contactForm.addEventListener('submit', async function(event) {
+            event.preventDefault();
+            contactError.hidden = true;
+
+            if (!holdConfirmed) {
+                contactError.textContent = 'Please press and hold the send button to submit your message.';
+                contactError.hidden = false;
+                return;
             }
 
-            // Track form submission with Google Analytics
+            const phone = contactForm.elements.phone.value.trim();
+            const phonePattern = /^[+()\d][\d\s().+-]{6,19}$/;
+            if (contactForm.elements._gotcha.value !== '' ||
+                Date.now() - pageLoadedAt < 3000 || !phonePattern.test(phone)) {
+                contactError.textContent = 'Please check your phone number and try again in a moment.';
+                contactError.hidden = false;
+                return;
+            }
+
+            submitButton.disabled = true;
+            let response;
+            try {
+                response = await fetch(contactForm.action, {
+                    method: 'POST',
+                    body: new FormData(contactForm),
+                    headers: { Accept: 'application/json' }
+                });
+            } catch (error) {
+                contactError.textContent = 'We could not confirm whether your message was sent. Please check before trying again.';
+                contactError.hidden = false;
+                submitButton.disabled = false;
+                return;
+            }
+
+            if (!response.ok) {
+                contactError.textContent = 'Your message could not be sent. Please try again later.';
+                contactError.hidden = false;
+                submitButton.disabled = false;
+                return;
+            }
+
             if (typeof gtag !== 'undefined' && CookieConsent.hasConsent()) {
-                const subject = document.getElementById('subject') ? document.getElementById('subject').value : 'Unknown';
                 gtag('event', 'form_submission', {
                     'event_category': 'Contact',
-                    'event_label': subject,
+                    'event_label': contactForm.elements.subject.value,
                     'form_id': 'contact-form'
                 });
             }
+            window.location.assign('thank-you.html');
         });
     }
 

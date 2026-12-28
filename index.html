@@ -9,7 +9,7 @@
         <meta name="description" content="Edge Cleaning Solutions provides top-quality cleaning services for offices, homes, and commercial spaces. Expert cleaning with a personalized touch.">
         <meta name="keywords" content="cleaning services, professional cleaning, office cleaning, home cleaning, deep cleaning, ozone treatment, commercial cleaning, post-construction cleaning, floor cleaning, pressure washing">
         <meta name="author" content="Edge Cleaning Solutions">
-        <meta name="robots" content="index, follow, max-image-preview:large">
+        <meta name="robots" content="index, follow, max-image-preview:large, noai, noimageai">
 
         <!-- Canonical URL -->
         <link rel="canonical" href="https://www.edgecleaningsolutions.com/">
@@ -410,16 +410,16 @@
                         <form id="contact-form" action="https://formspree.io/f/mldgorlr" method="POST">
                             <div class="row g-3">
                                 <div class="col-md-6">
-                                    <input type="text" name="name" class="form-control-modern" placeholder="Full Name*" required>
+                                    <input type="text" name="name" class="form-control-modern" placeholder="Full Name*" aria-label="Full name" autocomplete="name" required>
                                 </div>
                                 <div class="col-md-6">
-                                    <input type="email" name="email" class="form-control-modern" placeholder="Email*" required>
+                                    <input type="email" name="email" class="form-control-modern" placeholder="Email*" aria-label="Email" autocomplete="email" required>
                                 </div>
                                 <div class="col-md-6">
-                                    <input type="tel" name="phone" class="form-control-modern" placeholder="Phone*" pattern="[0-9\s\-\(\)\+]+" required>
+                                    <input type="tel" name="phone" class="form-control-modern" placeholder="Phone*" aria-label="Phone" autocomplete="tel" pattern="[0-9\s\-\(\)\+.]+" required>
                                 </div>
                                 <div class="col-md-6">
-                                    <select name="subject" class="form-control-modern" required>
+                                    <select id="subject" name="subject" class="form-control-modern" aria-label="Service" required>
                                         <option value="">Select Service*</option>
                                         <option value="Free Estimate">Free Estimate</option>
                                         <option value="Commercial Cleaning">Commercial Cleaning</option>
@@ -430,13 +430,20 @@
                                     </select>
                                 </div>
                                 <div class="col-12">
-                                    <textarea name="description" class="form-control-modern" rows="4" placeholder="Tell us about your cleaning needs*" required></textarea>
+                                    <textarea name="description" class="form-control-modern" rows="4" placeholder="Tell us about your cleaning needs*" aria-label="Cleaning needs" required></textarea>
                                 </div>
                                 <div class="col-12">
-                                    <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-                                    <button type="submit" class="btn btn-submit-modern w-100">
-                                        <i class="fas fa-paper-plane"></i> Send Message
+                                    <div class="hp-field" aria-hidden="true">
+                                        <label for="website">Leave this field empty</label>
+                                        <input id="website" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+                                    </div>
+                                    <button id="hold-submit" type="submit" class="btn btn-submit-modern hold-button w-100" aria-describedby="hold-hint">
+                                        <span class="hold-fill" aria-hidden="true"></span>
+                                        <span class="hold-label"><i class="fas fa-paper-plane"></i> <span id="submit-label">Send Message</span></span>
                                     </button>
+                                    <p class="form-note" id="hold-hint" hidden>Press and hold the button for about 1.5 seconds to send.</p>
+                                    <p class="form-error" id="contact-error" role="alert" hidden></p>
+                                    <p class="form-note">Your message will be sent securely through Formspree. Please do not include sensitive personal information.</p>
                                 </div>
                             </div>
                         </form>
